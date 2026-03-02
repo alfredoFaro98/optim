@@ -1,0 +1,25 @@
+{% extends 'slides/base.html' %}
+
+{% block title %}{{ current_slide.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1>{{ current_slide.title }}</h1>
+    {% if current_slide.description %}
+    <p class="lead">{{ current_slide.description }}</p>
+    {% endif %}
+    <hr>
+</div>
+
+<h3>Concetti</h3>
+<div class="list-group">
+    {% for concept in current_slide.concepts.all %}
+    <a href="{% url 'slides:concept_detail' concept.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+        <h5 class="mb-1">{{ concept.title }}</h5>
+        <span class="badge bg-secondary rounded-pill">{{ concept.examples.count }} esempi</span>
+    </a>
+    {% empty %}
+    <p>Nessun concetto disponibile per questa slide.</p>
+    {% endfor %}
+</div>
+{% endblock %}
